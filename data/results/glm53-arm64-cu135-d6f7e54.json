@@ -1,0 +1,16 @@
+{
+  "vllm_tag": "glm53-arm64-cu135-d6f7e54",
+  "model": "zai-org/GLM-5.3",
+  "image": "ghcr.io/ashwinsreedhar28/worker-vllm:day0-glm53-arm64-cu135-d6f7e54",
+  "image_pinned": "ghcr.io/ashwinsreedhar28/worker-vllm:day0-glm53-arm64-cu135-d6f7e54-8cf6da4",
+  "digest": "",
+  "worker": "ashwinsreedhar28/worker-vllm@8cf6da4",
+  "worker_ref": "day0-integration",
+  "build": "failure",
+  "build_s": null,
+  "pushed": "skipped",
+  "verdict": "",
+  "run_url": "https://github.com/ashwinsreedhar28/day0-ready/actions/runs/46259008592",
+  "finished_at": "2026-11-29T11:53:49Z",
+  "checks": null
+}

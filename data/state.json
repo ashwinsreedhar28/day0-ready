@@ -1,5 +1,5 @@
 {
- "last_poll": "2026-11-29T02:58:12Z",
+ "last_poll": "2026-11-29T11:47:51Z",
  "seen": {
   "cosmos3": {
    "first_seen": "2026-10-21T19:28:09Z",
@@ -64,6 +64,14 @@
    "model": "RecursiveSI/flint",
    "vllm_tag": "flint",
    "vllm_tag_pushed": "2026-10-21T16:09:51.326641Z"
+  },
+  "glm53": {
+   "family": "glm53",
+   "first_seen": "2026-11-29T11:47:51Z",
+   "match": "watchlist",
+   "model": "zai-org/GLM-5.3",
+   "vllm_tag": "glm53-arm64-cu135-d6f7e54",
+   "vllm_tag_pushed": "2026-11-29T03:49:48.104256Z"
   },
   "glm53-flash": {
    "first_seen": "2026-10-21T19:28:09Z",

@@ -1,9 +1,10 @@
 # Day-0 board
 
-Last poll: 2026-11-30T12:11:58Z. Rows: launches vLLM published a model-named image for.
+Last poll: 2026-12-01T03:02:23Z. Rows: launches vLLM published a model-named image for.
 
 | vLLM day-0 image | pushed (UTC) | model | worker build | CPU checks | GPU smoke test | recommended config | tag → worker image |
 |---|---|---|---|---|---|---|---|
+| `reflection-project-iris` | 2026-11-30 12:15 | no match | pending |  |  |  |  |
 | `glm53-arm64-cu135-d6f7e54` | 2026-11-29 03:49 | zai-org/GLM-5.3 | [failure](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/46259008592) | **-** |  |  | backfill |
 | `inkling-2-mini` | 2026-11-20 21:35 | thinkingmachines/Inkling-2-Mini | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/44821958636) → `worker-vllm:day0-inkling-2-mini` | **error**: check failed; see run |  |  | 0.2 h |
 | `hy4` | 2026-11-20 03:07 | no match | pending |  |  |  |  |

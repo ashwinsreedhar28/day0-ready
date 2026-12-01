@@ -1,6 +1,13 @@
 {
- "last_poll": "2026-12-01T03:02:23Z",
+ "last_poll": "2026-12-01T20:51:23Z",
  "seen": {
+  "amazon-fmr-ergo": {
+   "family": "amazon-fmr-ergo",
+   "first_seen": "2026-12-01T20:51:23Z",
+   "model": null,
+   "vllm_tag": "amazon-fmr-ergo",
+   "vllm_tag_pushed": "2026-12-01T18:29:20.24889Z"
+  },
   "cosmos3": {
    "first_seen": "2026-10-21T19:28:09Z",
    "skipped": "before --since",

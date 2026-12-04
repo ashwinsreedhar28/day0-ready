@@ -1,0 +1,80 @@
+{
+  "vllm_tag": "qwen4",
+  "model": "Qwen/Qwen4-35B-A3B",
+  "image": "ghcr.io/ashwinsreedhar28/worker-vllm:day0-qwen4",
+  "image_pinned": "ghcr.io/ashwinsreedhar28/worker-vllm:day0-qwen4-8cf6da4",
+  "digest": "sha256:f0fc3e2fd720ade5478588b1b8b3ede667388309a6ed9dc14f70f5ac21b182c2",
+  "worker": "ashwinsreedhar28/worker-vllm@8cf6da4",
+  "worker_ref": "day0-integration",
+  "build": "success",
+  "build_s": 174,
+  "pushed": "success",
+  "verdict": "native",
+  "run_url": "https://github.com/ashwinsreedhar28/day0-ready/actions/runs/47310913797",
+  "finished_at": "2026-12-04T10:06:41Z",
+  "checks": {
+    "model": "Qwen/Qwen4-35B-A3B",
+    "checked_at": "2026-12-04T09:59:40Z",
+    "steps": {
+      "versions": {
+        "ok": true,
+        "value": {
+          "vllm": "0.1.dev26393+gf247de72b",
+          "transformers": "5.24.1",
+          "torch": "2.14.0+cu132"
+        },
+        "s": 1.4
+      },
+      "hub_config": {
+        "ok": true,
+        "value": {
+          "architectures": [
+            "Qwen4MoeForConditionalGeneration"
+          ],
+          "model_type": "qwen4_moe",
+          "auto_map": []
+        },
+        "s": 0.2
+      },
+      "registry": {
+        "ok": true,
+        "value": {
+          "Qwen4MoeForConditionalGeneration": true
+        },
+        "s": 1.9
+      },
+      "transformers_config": {
+        "ok": false,
+        "error": "ValueError: The checkpoint you are trying to load has model type `qwen4_moe` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.\n\nYou can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git`",
+        "s": 0.1,
+        "trace_tail": [
+          "ValueError: The checkpoint you are trying to load has model type `qwen4_moe` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.",
+          "",
+          "You can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git`"
+        ]
+      },
+      "vllm_model_config": {
+        "ok": true,
+        "value": {
+          "trust_remote_code": false,
+          "architecture": "Qwen4MoeForConditionalGeneration",
+          "architectures": "['Qwen4MoeForConditionalGeneration']",
+          "model_impl": "auto",
+          "runner_type": "generate"
+        },
+        "s": 10.4
+      },
+      "tokenizer": {
+        "ok": false,
+        "error": "ValueError: The repository Qwen/Qwen4-35B-A3B contains custom code which must be executed to correctly load the model. You can inspect the repository content at https://hf.co/Qwen/Qwen4-35B-A3B .\n You can inspect the repository content at https://hf.co/Qwen/Qwen4-35B-A3B.\nPlease pass the argument `trust_remote_code=True` to allow custom code to be run.",
+        "s": 0.1,
+        "trace_tail": [
+          "ValueError: The repository Qwen/Qwen4-35B-A3B contains custom code which must be executed to correctly load the model. You can inspect the repository content at https://hf.co/Qwen/Qwen4-35B-A3B .",
+          " You can inspect the repository content at https://hf.co/Qwen/Qwen4-35B-A3B.",
+          "Please pass the argument `trust_remote_code=True` to allow custom code to be run."
+        ]
+      }
+    },
+    "verdict": "native"
+  }
+}

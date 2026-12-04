@@ -1,9 +1,10 @@
 # Day-0 board
 
-Last poll: 2026-12-03T18:44:54Z. Rows: launches vLLM published a model-named image for.
+Last poll: 2026-12-04T09:54:28Z. Rows: launches vLLM published a model-named image for.
 
 | vLLM day-0 image | pushed (UTC) | model | worker build | CPU checks | GPU smoke test | recommended config | tag → worker image |
 |---|---|---|---|---|---|---|---|
+| `qwen4` | 2026-12-04 02:02 | Qwen/Qwen4-35B-A3B | pending |  |  |  |  |
 | `amazon-fmr-ergo` | 2026-12-01 18:29 | no match | pending |  |  |  |  |
 | `reflection-project-iris` | 2026-11-30 12:15 | no match | pending |  |  |  |  |
 | `glm53-arm64-cu135-d6f7e54` | 2026-11-29 03:49 | zai-org/GLM-5.3 | [failure](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/46259008592) | **-** |  |  | backfill |

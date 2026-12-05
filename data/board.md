@@ -1,9 +1,11 @@
 # Day-0 board
 
-Last poll: 2026-12-05T10:31:42Z. Rows: launches vLLM published a model-named image for.
+Last poll: 2026-12-05T18:54:48Z. Rows: launches vLLM published a model-named image for.
 
 | vLLM day-0 image | pushed (UTC) | model | worker build | CPU checks | GPU smoke test | recommended config | tag → worker image |
 |---|---|---|---|---|---|---|---|
+| `cohere-asr-v2` | 2026-12-05 13:30 | no match | pending |  |  |  |  |
+| `ohe-x86_64-cu130` | 2026-12-05 13:28 | no match | pending |  |  |  |  |
 | `qwen4` | 2026-12-04 02:02 | Qwen/Qwen4-35B-A3B | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/47310913797) → `worker-vllm:day0-qwen4` | **native**: vLLM resolves the architecture natively |  |  | backfill |
 | `amazon-fmr-ergo` | 2026-12-01 18:29 | no match | pending |  |  |  |  |
 | `reflection-project-iris` | 2026-11-30 12:15 | no match | pending |  |  |  |  |

@@ -1,0 +1,129 @@
+# Reference multi-replica agent inference stack:
+#   LiteLLM Gateway (:4000) -> Prefix-Aware Router (:8080) -> 2x vLLM replicas (:8001, :8002)
+#
+# Run on a 2+ GPU host (e.g. 2x H200 / 2x B200 Runpod Pod):
+#   HF_TOKEN=... RUNPOD_INFERENCE_API_KEY=... docker compose up
+
+services:
+  vllm-1:
+    image: ${VLLM_IMAGE:-vllm/vllm-openai:latest}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      VLLM_CACHE_ROOT: /cache/vllm
+      LMCACHE_CONFIG_FILE: /config/lmcache-config.yaml
+    volumes:
+      - ./lmcache-config.yaml:/config/lmcache-config.yaml:ro
+      - ${MODEL_CACHE_DIR:-/runpod-volume}:/cache
+    command:
+      - ${MODEL_ID:-Qwen/Qwen3-8B}
+      - --served-model-name
+      - ${SERVED_MODEL:-agent-model}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --max-model-len
+      - "${MAX_MODEL_LEN:-32768}"
+      - --enable-prefix-caching
+      - --kv-cache-dtype
+      - "${KV_CACHE_DTYPE:-fp8}"
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - "${TOOL_CALL_PARSER:-hermes}"
+      - --reasoning-parser
+      - "${REASONING_PARSER:-qwen3}"
+      - --max-num-batched-tokens
+      - "${MAX_NUM_BATCHED_TOKENS:-16384}"
+    ipc: host
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+
+  vllm-2:
+    image: ${VLLM_IMAGE:-vllm/vllm-openai:latest}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["1"]
+              capabilities: [gpu]
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      VLLM_CACHE_ROOT: /cache/vllm
+      LMCACHE_CONFIG_FILE: /config/lmcache-config.yaml
+    volumes:
+      - ./lmcache-config.yaml:/config/lmcache-config.yaml:ro
+      - ${MODEL_CACHE_DIR:-/runpod-volume}:/cache
+    command:
+      - ${MODEL_ID:-Qwen/Qwen3-8B}
+      - --served-model-name
+      - ${SERVED_MODEL:-agent-model}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --max-model-len
+      - "${MAX_MODEL_LEN:-32768}"
+      - --enable-prefix-caching
+      - --kv-cache-dtype
+      - "${KV_CACHE_DTYPE:-fp8}"
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - "${TOOL_CALL_PARSER:-hermes}"
+      - --reasoning-parser
+      - "${REASONING_PARSER:-qwen3}"
+      - --max-num-batched-tokens
+      - "${MAX_NUM_BATCHED_TOKENS:-16384}"
+    ipc: host
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+
+  prefix-router:
+    image: python:3.12-slim
+    volumes:
+      - ../../pipeline/prefix_router.py:/app/prefix_router.py:ro
+    command:
+      - python3
+      - /app/prefix_router.py
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --backends
+      - http://vllm-1:8000,http://vllm-2:8000
+      - --strategy
+      - prefix
+      - --max-skew
+      - "4"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - vllm-1
+      - vllm-2
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    environment:
+      RUNPOD_FLINT_ROUTER_URL: http://prefix-router:8080/v1
+      RUNPOD_QWEN_ROUTER_URL: http://prefix-router:8080/v1
+      RUNPOD_INFERENCE_API_KEY: ${RUNPOD_INFERENCE_API_KEY:-dummy}
+    volumes:
+      - ./litellm_config.yaml:/app/config.yaml:ro
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    ports:
+      - "4000:4000"
+    depends_on:
+      - prefix-router

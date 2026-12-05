@@ -1,0 +1,21 @@
+model_list:
+  - model_name: runpod/qwen3-8b
+    litellm_params:
+      model: openai/qwen3-8b
+      api_base: "http://prefix-router:9080/v1"
+      api_key: os.environ/RUNPOD_INFERENCE_API_KEY
+      timeout: 120
+      drop_params: true
+    model_info:
+      mode: chat
+      max_input_tokens: 32768
+      max_output_tokens: 8192
+      supports_function_calling: true
+      supports_parallel_function_calling: true
+      supports_reasoning: true
+      supports_prompt_caching: true
+      input_cost_per_token: 4.06e-08
+      cache_read_input_token_cost: 4.1e-09
+      output_cost_per_token: 3.2583e-06
+      x_runpod_slo_goodput_pct: 71.7
+      x_runpod_prefix_cache_hit_ratio: 0.0

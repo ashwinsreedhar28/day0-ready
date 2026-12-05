@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "pipeline"))
+import litellm_spec  # noqa: E402
 import smoke as smoke_mod  # noqa: E402  (template_body / endpoint_body for data/ready.json)
 
 VERDICT_NOTE = {
@@ -64,10 +65,19 @@ def ready_entries(smoke, builds_by_image):
         deploy = sm.get("deploy") or {
             "template": smoke_mod.template_body(sm["image"], sm["model"], last["env"], last.get("disk_gb", 60)),
             "endpoint": smoke_mod.endpoint_body(last["gpu_class"], "13.0")}
-        out.append({"model": sm["model"], "vllm_tag": build.get("vllm_tag"), "image": sm["image"],
-                    "digest": build.get("digest") or (sm.get("image_build") or {}).get("digest"),
-                    "gpu_class": last["gpu_class"], "env": last["env"], "verified_at": sm["finished_at"],
-                    "result": f"data/smoke/{sm['image'].rsplit(':', 1)[-1]}.json", "deploy": deploy})
+        entry = {"model": sm["model"], "vllm_tag": build.get("vllm_tag"), "image": sm["image"],
+                 "digest": build.get("digest") or (sm.get("image_build") or {}).get("digest"),
+                 "gpu_class": last["gpu_class"], "env": last["env"], "verified_at": sm["finished_at"],
+                 "result": f"data/smoke/{sm['image'].rsplit(':', 1)[-1]}.json", "deploy": deploy}
+        max_len = int((deploy.get("template") or {}).get("env", {}).get("MAX_MODEL_LEN") or 4096)
+        entry["litellm"] = litellm_spec.build_litellm_entry(
+            model=sm["model"],
+            api_base="https://api.runpod.ai/v2/<ENDPOINT_ID>/openai/v1",
+            capabilities=sm.get("agent_capabilities"),
+            topology={"gpu_class": last["gpu_class"], "gpu_count": (deploy.get("endpoint") or {}).get("gpuCount", 1)},
+            max_input_tokens=max_len,
+        )
+        out.append(entry)
     return out
 
 

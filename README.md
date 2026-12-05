@@ -14,7 +14,7 @@ First launch through the pipeline: [RecursiveSI/flint](https://huggingface.co/Re
 | build | worker-vllm `FROM vllm/vllm-openai:<day-0 tag>`, pushed to `ghcr.io` | no | `.github/workflows/build-day0.yml` |
 | CPU checks | inside the built image: architecture resolution, transformers config, vLLM `ModelConfig`, tokenizer | no | `checks/cpu_check.py`, run by the build |
 | smoke test | one request on a Serverless endpoint, GPU class picked from the weight size; on failure: `GPU_MEMORY_UTILIZATION=0.85` (first-request OOM), next GPU class (startup OOM, capped by `max_gpu`), `TRUST_REMOTE_CODE=true` only when allowed | yes, capped | `.github/workflows/smoke.yml` (`pipeline/smoke.py`), started by every dispatched build |
-| pre-warm | torch.compile cache on a network volume per (model, GPU) | yes | planned |
+| pre-warm | torch.compile cache on a network volume per (model, GPU) + stale cache pruning | yes | `pipeline/prewarm.py` |
 | board | per launch: tag push time, model, build, CPU verdict, smoke test, tag → worker image | no | [`data/board.md`](data/board.md), regenerated on every recorded build |
 | deploy recipe | per launch whose own model passed: the exact template and endpoint request bodies, image digest, GPU class, env | no | [`data/ready.json`](data/ready.json) |
 
@@ -44,3 +44,53 @@ python3 pipeline/smoke.py --env-file ~/.runpod.env \
 ```
 
 The result goes to `data/smoke/<image tag>.json` and shows up on the board.
+
+## Agent readiness, benchmarking & LiteLLM handoff
+
+Once a model serves an OpenAI-compatible endpoint (Pod, Load Balancer, or LiteLLM proxy), run the 5-probe agent readiness suite (SSE streaming, single & parallel MCP tool calls, raw tag-leak check, multi-turn tool-result + reasoning check, and prefix-cache hit verification):
+
+```
+python3 pipeline/agent_smoke.py --base-url http://127.0.0.1:8000/v1 \
+  --model RecursiveSI/flint --out data/smoke/agent-flint.json
+```
+
+Benchmark realistic multi-turn agent workloads (shared static prefix, growing history, tool-call pauses, cold vs. warm TTFT, prefix hit ratio, SLO goodput, and $/1M token economics; add `--prefix-drift` to measure cache-busting cost):
+
+```
+python3 bench/agent_bench.py --base-url http://127.0.0.1:8000/v1 \
+  --model RecursiveSI/flint --sessions 16 --turns 6 --prefix-tokens 8192 \
+  --tool-pause-s 2.0 --gpu-hourly-usd 7.99 --out bench/results/flint-agent.json
+```
+
+Generate a ready-to-paste LiteLLM `model_list` entry (capabilities + cost-per-token estimates) for the gateway:
+
+```
+python3 pipeline/litellm_spec.py --model RecursiveSI/flint \
+  --api-base https://api.runpod.ai/v2/<ENDPOINT_ID>/openai/v1 \
+  --smoke-json data/smoke/agent-flint.json \
+  --bench-json bench/results/flint-agent.json --yaml
+```
+
+Run the 12-case agentic eval & quantization regression gate (tool calling, multi-turn recovery & injection resistance, 10/50/90% long-context recall, strict JSON; pass `--baseline` to gate FP8/NVFP4/FP8-KV against BF16):
+
+```
+python3 bench/agent_eval.py --base-url http://127.0.0.1:8000/v1 \
+  --model RecursiveSI/flint --context-tokens 16384 \
+  --baseline bench/results/eval-flint-bf16.json --max-drop-pct 5.0
+```
+
+Triage any vLLM server log for active kernels, `torch.compile`/CUDA-graph fallbacks, KV vs. prefill-budget bottlenecks, and ready-to-run `nsys`/`ncu` commands:
+
+```
+python3 bench/profile_triage.py bench/flint-b200/serve-nvfp4.log
+```
+
+Pre-warm vLLM `torch.compile` caches on a Runpod Network Volume (and prune stale versioned caches):
+
+```
+python3 pipeline/prewarm.py prune --cache-root /runpod-volume/vllm-cache --keep-latest 2 --dry-run
+python3 pipeline/prewarm.py warm --image ghcr.io/ashwinsreedhar28/worker-vllm:day0-flint \
+  --model RecursiveSI/flint --gpu-type "NVIDIA B200" --volume-id <VOL_ID> --dry-run
+```
+
+Multi-replica serving behind LiteLLM: run `pipeline/prefix_router.py` (tenant-isolated chained-block prefix routing + load-skew guard + Prometheus `/metrics`) and see [`deploy/agent-stack/`](deploy/agent-stack/README.md) for LiteLLM, LMCache, Docker Compose, and Runpod B200/H200/8×MoE/P-D disaggregation recipes.

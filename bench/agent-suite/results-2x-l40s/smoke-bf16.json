@@ -1,0 +1,90 @@
+{
+  "model": "qwen3-8b",
+  "base_url": "http://127.0.0.1:9001/v1",
+  "checked_at": "2026-12-05T10:14:41+00:00",
+  "passed": true,
+  "capabilities": {
+    "streaming_ok": true,
+    "supports_function_calling": true,
+    "supports_parallel_function_calling": true,
+    "supports_reasoning": true,
+    "supports_prompt_caching": true,
+    "raw_tag_leak": false,
+    "prefix_cache_hit_ratio": 0.0,
+    "cold_ttft_ms": 523.5,
+    "warm_ttft_ms": 80.6
+  },
+  "probes": {
+    "streaming_chat": {
+      "passed": true,
+      "ttft_ms": 83.5,
+      "tpot_ms": 21.41,
+      "e2e_ms": 2053.5,
+      "chunks": 93,
+      "saw_done": true,
+      "finish_reason": "stop",
+      "preview": "\n\nREADY",
+      "error": null
+    },
+    "single_tool_call": {
+      "passed": true,
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-94065223757ee7bd",
+          "name": "get_pod_status",
+          "arguments": {
+            "pod_id": "pod_abc123"
+          }
+        }
+      ],
+      "parse_errors": [],
+      "raw_tag_leak": false,
+      "content_preview": "\n\n",
+      "ttft_ms": 82.8,
+      "e2e_ms": 4176.3
+    },
+    "parallel_tool_call": {
+      "passed": true,
+      "parallel_supported": true,
+      "call_count": 2,
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-93b4802f87fe852e",
+          "name": "get_pod_status",
+          "arguments": {
+            "pod_id": "pod_alpha"
+          }
+        },
+        {
+          "id": "chatcmpl-tool-850e6e6aec2a3eef",
+          "name": "get_pod_status",
+          "arguments": {
+            "pod_id": "pod_beta"
+          }
+        }
+      ],
+      "parse_errors": [],
+      "e2e_ms": 6170.9
+    },
+    "multi_turn_tool": {
+      "passed": true,
+      "mentions_tool_result": true,
+      "has_reasoning_field": true,
+      "raw_think_leak": false,
+      "content_preview": "\n\nThe pod `pod_abc123` is currently **RUNNING** with **87% GPU utilization**. No action required at this time.",
+      "ttft_ms": 83.4,
+      "e2e_ms": 3680.6
+    },
+    "prefix_cache_hit": {
+      "passed": true,
+      "prompt_tokens": 5793,
+      "warm_cached_tokens": 0,
+      "usage_reports_cached_tokens": false,
+      "cache_hit_ratio": 0.0,
+      "cold_ttft_ms": 523.5,
+      "warm_ttft_ms": 80.6,
+      "ttft_speedup": 6.5,
+      "hint": "KV cache hit confirmed by 6.5x TTFT speedup (523.5ms -> 80.6ms), but server omitted usage.prompt_tokens_details.cached_tokens (check LiteLLM cached-token billing!)."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "9001": {
+    "hits_tokens": 0.0,
+    "queries_tokens": 0.0
+  },
+  "9002": {
+    "hits_tokens": 14016.0,
+    "queries_tokens": 57226.0
+  }
+}

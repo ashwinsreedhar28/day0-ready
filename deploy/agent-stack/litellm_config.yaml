@@ -1,0 +1,54 @@
+# Reference LiteLLM Gateway config for Runpod self-hosted agent models.
+# Each self-hosted model points to ONE prefix-aware router URL (never raw round-robin
+# across replicas) so multi-turn agent KV prefix caches stay warm.
+
+model_list:
+  - model_name: agent-fast
+    litellm_params:
+      model: openai/flint
+      api_base: os.environ/RUNPOD_FLINT_ROUTER_URL # e.g. http://prefix-router:8080/v1
+      api_key: os.environ/RUNPOD_INFERENCE_API_KEY
+      timeout: 120
+      drop_params: true
+    model_info:
+      mode: chat
+      max_input_tokens: 36864
+      max_output_tokens: 8192
+      supports_function_calling: true
+      supports_parallel_function_calling: true
+      supports_reasoning: true
+      supports_prompt_caching: true
+      # Replace with output of: python3 pipeline/litellm_spec.py --bench-json ...
+      input_cost_per_token: 0.00000015
+      cache_read_input_token_cost: 0.000000015
+      output_cost_per_token: 0.00000060
+
+  - model_name: agent-frontier
+    litellm_params:
+      model: openai/qwen3.6-35b-a3b
+      api_base: os.environ/RUNPOD_QWEN_ROUTER_URL
+      api_key: os.environ/RUNPOD_INFERENCE_API_KEY
+      timeout: 180
+      drop_params: true
+    model_info:
+      mode: chat
+      max_input_tokens: 131072
+      max_output_tokens: 16384
+      supports_function_calling: true
+      supports_parallel_function_calling: true
+      supports_reasoning: true
+      supports_prompt_caching: true
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  allowed_fails: 3
+  cooldown_time: 30
+  # Forward tenant/session headers through to the prefix-aware router below LiteLLM.
+  forward_client_headers_to_llm_api: true
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 180
+  fallbacks:
+    - agent-fast: ["agent-frontier"]

@@ -1,0 +1,20 @@
+# LMCache configuration for agentic multi-turn serving on Runpod Pods / Clusters.
+# Offloads evicted GPU HBM KV blocks to Host CPU DRAM (and optional local NVMe) so
+# 32K-128K agent contexts survive 30s-5m MCP tool-execution pauses without full recompute.
+#
+# Use with vLLM:
+#   LMCACHE_CONFIG_FILE=/config/lmcache-config.yaml \
+#   vllm serve <MODEL> --kv-transfer-config '{"kv_connector":"LMCacheConnectorV1","kv_role":"kv_both"}'
+
+chunk_size: 256
+local_cpu: true
+# Reserve host RAM for offloaded KV blocks (e.g. 64-256 GB on H200/B200 hosts).
+max_local_cpu_size: 64.0
+
+# Optional Tier-2 local NVMe spill for very long idle gaps (enable only on fast local NVMe, not slow network FS):
+# local_disk: "/tmp/lmcache_nvme"
+# max_local_disk_size: 200.0
+
+# Enable async pipelined HBM <-> CPU transfers so offloading doesn't stall decode steps.
+enable_async_loading: true
+save_decode_cache: false

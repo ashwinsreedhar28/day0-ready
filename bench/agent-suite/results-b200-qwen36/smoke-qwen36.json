@@ -1,0 +1,90 @@
+{
+  "model": "qwen3.6-35b-a3b",
+  "base_url": "http://127.0.0.1:9001/v1",
+  "checked_at": "2026-12-05T10:40:50+00:00",
+  "passed": false,
+  "capabilities": {
+    "streaming_ok": true,
+    "supports_function_calling": true,
+    "supports_parallel_function_calling": true,
+    "supports_reasoning": false,
+    "supports_prompt_caching": false,
+    "raw_tag_leak": false,
+    "prefix_cache_hit_ratio": 0.0,
+    "cold_ttft_ms": 103.1,
+    "warm_ttft_ms": 72.0
+  },
+  "probes": {
+    "streaming_chat": {
+      "passed": true,
+      "ttft_ms": 134.9,
+      "tpot_ms": 2.74,
+      "e2e_ms": 664.4,
+      "chunks": 193,
+      "saw_done": true,
+      "finish_reason": "stop",
+      "preview": "\n\nREADY",
+      "error": null
+    },
+    "single_tool_call": {
+      "passed": true,
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-93e394ad0ae5c03d",
+          "name": "get_pod_status",
+          "arguments": {
+            "pod_id": "pod_abc123"
+          }
+        }
+      ],
+      "parse_errors": [],
+      "raw_tag_leak": false,
+      "content_preview": "",
+      "ttft_ms": 46.4,
+      "e2e_ms": 313.7
+    },
+    "parallel_tool_call": {
+      "passed": true,
+      "parallel_supported": true,
+      "call_count": 2,
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-bc86992d6b5a98ff",
+          "name": "get_pod_status",
+          "arguments": {
+            "pod_id": "pod_alpha"
+          }
+        },
+        {
+          "id": "chatcmpl-tool-a1b4e563c1b5e941",
+          "name": "get_pod_status",
+          "arguments": {
+            "pod_id": "pod_beta"
+          }
+        }
+      ],
+      "parse_errors": [],
+      "e2e_ms": 471.2
+    },
+    "multi_turn_tool": {
+      "passed": true,
+      "mentions_tool_result": true,
+      "has_reasoning_field": false,
+      "raw_think_leak": false,
+      "content_preview": "\n\nPod `pod_abc123` is currently **RUNNING** with a GPU utilization of **87%**.",
+      "ttft_ms": 48.8,
+      "e2e_ms": 121.1
+    },
+    "prefix_cache_hit": {
+      "passed": false,
+      "prompt_tokens": 5916,
+      "warm_cached_tokens": 0,
+      "usage_reports_cached_tokens": false,
+      "cache_hit_ratio": 0.0,
+      "cold_ttft_ms": 103.1,
+      "warm_ttft_ms": 72.0,
+      "ttft_speedup": 1.43,
+      "hint": "cached_tokens=0 and no TTFT speedup on warm turn: check --enable-prefix-caching, dynamic system prompt fields, or hybrid linear-attention cache align mode."
+    }
+  }
+}

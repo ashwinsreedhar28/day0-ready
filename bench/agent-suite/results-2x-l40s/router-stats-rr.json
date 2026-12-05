@@ -1,0 +1,27 @@
+{
+  "strategy": "round_robin",
+  "max_skew": 4,
+  "tracked_blocks": 1419,
+  "prefix_hit_ratio": 0.0,
+  "requests_total": 60,
+  "prefix_hits": 0,
+  "prefix_misses": 0,
+  "skew_redirects": 0,
+  "failovers": 0,
+  "backends": [
+    {
+      "url": "http://127.0.0.1:9001",
+      "healthy": true,
+      "inflight": 0,
+      "requests": 30,
+      "errors": 0
+    },
+    {
+      "url": "http://127.0.0.1:9002",
+      "healthy": true,
+      "inflight": 0,
+      "requests": 30,
+      "errors": 0
+    }
+  ]
+}

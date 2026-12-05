@@ -39,3 +39,5 @@ def test_ready_lists_only_launch_models_on_board_images():
     assert e["deploy"]["template"]["env"]["ATTENTION_BACKEND"] == "FLASHINFER"
     assert e["deploy"]["template"]["containerDiskInGb"] == 150
     assert e["deploy"]["endpoint"]["gpuTypeIds"] == ["NVIDIA B200"]
+    assert e["litellm"]["model_name"] == "runpod/flint"
+    assert e["litellm"]["litellm_params"]["model"] == "openai/RecursiveSI/flint"

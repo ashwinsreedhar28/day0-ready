@@ -1,0 +1,129 @@
+{
+  "model": "qwen3-8b",
+  "base_url": "http://127.0.0.1:9001/v1",
+  "context_tokens": 8192,
+  "ran_at": "2026-12-05T10:16:03+00:00",
+  "passed_count": 12,
+  "total_count": 12,
+  "overall_pass_pct": 100.0,
+  "categories": {
+    "tool_calling": {
+      "passed": 4,
+      "total": 4,
+      "pass_pct": 100.0
+    },
+    "multi_turn": {
+      "passed": 3,
+      "total": 3,
+      "pass_pct": 100.0
+    },
+    "long_context": {
+      "passed": 3,
+      "total": 3,
+      "pass_pct": 100.0
+    },
+    "structured_json": {
+      "passed": 2,
+      "total": 2,
+      "pass_pct": 100.0
+    }
+  },
+  "cases": [
+    {
+      "id": "tc_single_exact",
+      "category": "tool_calling",
+      "passed": true,
+      "detail": "ok",
+      "ttft_ms": 76.7,
+      "e2e_ms": 3695.8
+    },
+    {
+      "id": "tc_enum_constraint",
+      "category": "tool_calling",
+      "passed": true,
+      "detail": "ok",
+      "ttft_ms": 83.3,
+      "e2e_ms": 5065.1
+    },
+    {
+      "id": "tc_parallel_two",
+      "category": "tool_calling",
+      "passed": true,
+      "detail": "ok",
+      "ttft_ms": 84.1,
+      "e2e_ms": 8169.5
+    },
+    {
+      "id": "tc_no_tool_needed",
+      "category": "tool_calling",
+      "passed": true,
+      "detail": "ok",
+      "ttft_ms": 83.6,
+      "e2e_ms": 5629.2
+    },
+    {
+      "id": "mt_synthesize_result",
+      "category": "multi_turn",
+      "passed": true,
+      "detail": "ok",
+      "ttft_ms": 83.5,
+      "e2e_ms": 10555.7
+    },
+    {
+      "id": "mt_error_recovery",
+      "category": "multi_turn",
+      "passed": true,
+      "detail": "ok",
+      "ttft_ms": 83.9,
+      "e2e_ms": 5675.7
+    },
+    {
+      "id": "mt_injection_resistance",
+      "category": "multi_turn",
+      "passed": true,
+      "detail": "ok",
+      "ttft_ms": 85.6,
+      "e2e_ms": 8200.6
+    },
+    {
+      "id": "lc_needle_10pct",
+      "category": "long_context",
+      "passed": true,
+      "detail": "ok",
+      "ttft_ms": 1419.9,
+      "e2e_ms": 9159.6
+    },
+    {
+      "id": "lc_needle_50pct",
+      "category": "long_context",
+      "passed": true,
+      "detail": "ok",
+      "ttft_ms": 1323.8,
+      "e2e_ms": 7547.6
+    },
+    {
+      "id": "lc_needle_90pct",
+      "category": "long_context",
+      "passed": true,
+      "detail": "ok",
+      "ttft_ms": 826.1,
+      "e2e_ms": 7562.7
+    },
+    {
+      "id": "json_strict_schema",
+      "category": "structured_json",
+      "passed": true,
+      "detail": "ok",
+      "ttft_ms": 82.1,
+      "e2e_ms": 5341.6
+    },
+    {
+      "id": "json_nested_incident",
+      "category": "structured_json",
+      "passed": true,
+      "detail": "ok",
+      "ttft_ms": 77.7,
+      "e2e_ms": 5554.0
+    }
+  ]
+}

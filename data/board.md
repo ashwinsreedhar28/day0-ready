@@ -1,6 +1,6 @@
 # Day-0 board
 
-Last poll: 2026-12-04T18:56:36Z. Rows: launches vLLM published a model-named image for.
+Last poll: 2026-12-05T01:43:15Z. Rows: launches vLLM published a model-named image for.
 
 | vLLM day-0 image | pushed (UTC) | model | worker build | CPU checks | GPU smoke test | recommended config | tag → worker image |
 |---|---|---|---|---|---|---|---|

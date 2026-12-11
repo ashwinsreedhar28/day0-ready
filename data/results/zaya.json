@@ -1,0 +1,73 @@
+{
+  "vllm_tag": "zaya",
+  "model": "Zyphra/ZAYA1.5-8B-Diffusion",
+  "image": "ghcr.io/ashwinsreedhar28/worker-vllm:day0-zaya",
+  "image_pinned": "ghcr.io/ashwinsreedhar28/worker-vllm:day0-zaya-8cf6da4",
+  "digest": "sha256:aaf2d722dac5b326c212939d78d46535976e45db72841ce89cff724eeed53d4e",
+  "worker": "ashwinsreedhar28/worker-vllm@8cf6da4",
+  "worker_ref": "day0-integration",
+  "build": "success",
+  "build_s": 271,
+  "pushed": "success",
+  "verdict": "native",
+  "run_url": "https://github.com/ashwinsreedhar28/day0-ready/actions/runs/48694128724",
+  "finished_at": "2026-12-11T02:09:18Z",
+  "checks": {
+    "model": "Zyphra/ZAYA1.5-8B-Diffusion",
+    "checked_at": "2026-12-11T02:01:57Z",
+    "steps": {
+      "versions": {
+        "ok": true,
+        "value": {
+          "vllm": "0.35.0rc1.dev523+g1c363ca8b",
+          "transformers": "5.25.1",
+          "torch": "2.14.0+cu130"
+        },
+        "s": 2.8
+      },
+      "hub_config": {
+        "ok": true,
+        "value": {
+          "architectures": [
+            "ZayaForCausalLM"
+          ],
+          "model_type": "zaya",
+          "auto_map": []
+        },
+        "s": 0.2
+      },
+      "registry": {
+        "ok": true,
+        "value": {
+          "ZayaForCausalLM": true
+        },
+        "s": 2.2
+      },
+      "transformers_config": {
+        "ok": true,
+        "value": "ZayaConfig",
+        "s": 0.1
+      },
+      "vllm_model_config": {
+        "ok": true,
+        "value": {
+          "trust_remote_code": false,
+          "architecture": "ZayaForCausalLM",
+          "architectures": "['ZayaForCausalLM']",
+          "model_impl": "auto",
+          "runner_type": "generate"
+        },
+        "s": 10.8
+      },
+      "tokenizer": {
+        "ok": true,
+        "value": {
+          "class": "GemmaTokenizer",
+          "vocab": 262147
+        },
+        "s": 3.9
+      }
+    },
+    "verdict": "native"
+  }
+}

@@ -4,7 +4,7 @@ Last poll: 2026-12-11T01:55:57Z. Rows: launches vLLM published a model-named ima
 
 | vLLM day-0 image | pushed (UTC) | model | worker build | CPU checks | GPU smoke test | recommended config | tag → worker image |
 |---|---|---|---|---|---|---|---|
-| `zaya` | 2026-12-10 17:01 | Zyphra/ZAYA1.5-8B-Diffusion (HF search, 41 likes) | pending |  |  |  |  |
+| `zaya` | 2026-12-10 17:01 | Zyphra/ZAYA1.5-8B-Diffusion (HF search, 41 likes) | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/48694128724) → `worker-vllm:day0-zaya` | **native**: vLLM resolves the architecture natively |  |  | backfill |
 | `cohere-asr-v2` | 2026-12-05 13:30 | no match | pending |  |  |  |  |
 | `ohe-x86_64-cu130` | 2026-12-05 13:28 | no match | pending |  |  |  |  |
 | `qwen4` | 2026-12-04 02:02 | Qwen/Qwen4-35B-A3B | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/47310913797) → `worker-vllm:day0-qwen4` | **native**: vLLM resolves the architecture natively |  |  | backfill |

@@ -1,5 +1,5 @@
 {
- "last_poll": "2026-12-10T08:11:52Z",
+ "last_poll": "2026-12-11T01:55:57Z",
  "seen": {
   "amazon-fmr-ergo": {
    "family": "amazon-fmr-ergo",
@@ -278,6 +278,14 @@
    "model": "stepfun-ai/Step-5-Preview",
    "vllm_tag": "step-5-preview",
    "vllm_tag_pushed": "2026-10-15T00:51:17.902093Z"
+  },
+  "zaya": {
+   "family": "zaya",
+   "first_seen": "2026-12-11T01:55:57Z",
+   "match": "search (41 likes)",
+   "model": "Zyphra/ZAYA1.5-8B-Diffusion",
+   "vllm_tag": "zaya",
+   "vllm_tag_pushed": "2026-12-10T17:01:57.879854Z"
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "last_poll": "2026-12-13T14:58:00Z",
+ "last_poll": "2026-12-14T05:34:46Z",
  "seen": {
   "amazon-fmr-ergo": {
    "family": "amazon-fmr-ergo",
@@ -69,6 +69,13 @@
    "model": null,
    "vllm_tag": "efa-nightly",
    "vllm_tag_pushed": "2026-11-11T07:25:04.606371Z"
+  },
+  "ergo-agentx": {
+   "family": "ergo-agentx",
+   "first_seen": "2026-12-14T05:34:46Z",
+   "model": null,
+   "vllm_tag": "ergo-agentx-x86_64-cu130-7db3c47",
+   "vllm_tag_pushed": "2026-12-13T16:37:28.205766Z"
   },
   "flint": {
    "family": "flint",

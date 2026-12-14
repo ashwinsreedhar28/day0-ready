@@ -1,9 +1,10 @@
 # Day-0 board
 
-Last poll: 2026-12-13T14:58:00Z. Rows: launches vLLM published a model-named image for.
+Last poll: 2026-12-14T05:34:46Z. Rows: launches vLLM published a model-named image for.
 
 | vLLM day-0 image | pushed (UTC) | model | worker build | CPU checks | GPU smoke test | recommended config | tag → worker image |
 |---|---|---|---|---|---|---|---|
+| `ergo-agentx-x86_64-cu130-7db3c47` | 2026-12-13 16:37 | no match | pending |  |  |  |  |
 | `zaya` | 2026-12-10 17:01 | Zyphra/ZAYA1.5-8B-Diffusion (HF search, 41 likes) | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/48694128724) → `worker-vllm:day0-zaya` | **native**: vLLM resolves the architecture natively |  |  | backfill |
 | `cohere-asr-v2` | 2026-12-05 13:30 | no match | pending |  |  |  |  |
 | `ohe-x86_64-cu130` | 2026-12-05 13:28 | no match | pending |  |  |  |  |

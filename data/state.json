@@ -1,5 +1,5 @@
 {
- "last_poll": "2026-12-14T23:19:16Z",
+ "last_poll": "2026-12-15T16:59:19Z",
  "seen": {
   "amazon-fmr-ergo": {
    "family": "amazon-fmr-ergo",
@@ -239,6 +239,13 @@
    "model": "meta-models/Muse-Spark-Open-816B-A42B",
    "vllm_tag": "muse-spark-open",
    "vllm_tag_pushed": "2026-10-15T17:17:29.537349Z"
+  },
+  "nemotron-3.5-decision-8b": {
+   "family": "nemotron-3.5-decision-8b",
+   "first_seen": "2026-12-15T16:59:19Z",
+   "model": null,
+   "vllm_tag": "nemotron-3.5-decision-8b",
+   "vllm_tag_pushed": "2026-12-15T00:28:47.610655Z"
   },
   "ohe": {
    "family": "ohe",

@@ -1,5 +1,5 @@
 {
- "last_poll": "2026-12-16T07:58:40Z",
+ "last_poll": "2026-12-16T18:51:38Z",
  "seen": {
   "amazon-fmr-ergo": {
    "family": "amazon-fmr-ergo",
@@ -243,7 +243,9 @@
   "nemotron-3.5-decision-8b": {
    "family": "nemotron-3.5-decision-8b",
    "first_seen": "2026-12-15T16:59:19Z",
-   "model": null,
+   "match": "search (0 likes)",
+   "matched_at": "2026-12-16T18:51:38Z",
+   "model": "qwegnai/Nemotron-3.5-Decision-8B-QWP_8",
    "vllm_tag": "nemotron-3.5-decision-8b",
    "vllm_tag_pushed": "2026-12-15T00:28:47.610655Z"
   },

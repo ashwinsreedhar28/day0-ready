@@ -1,0 +1,76 @@
+{
+  "vllm_tag": "nemotron-3.5-decision-8b",
+  "model": "qwegnai/Nemotron-3.5-Decision-8B-QWP_8",
+  "image": "ghcr.io/ashwinsreedhar28/worker-vllm:day0-nemotron-3.5-decision-8b",
+  "image_pinned": "ghcr.io/ashwinsreedhar28/worker-vllm:day0-nemotron-3.5-decision-8b-8cf6da4",
+  "digest": "sha256:aef5bf65111ee6b6b6db756d506ba72ae836cbab85c9b7bd4d0d08deb66fea09",
+  "worker": "ashwinsreedhar28/worker-vllm@8cf6da4",
+  "worker_ref": "day0-integration",
+  "build": "success",
+  "build_s": 330,
+  "pushed": "success",
+  "verdict": "native",
+  "run_url": "https://github.com/ashwinsreedhar28/day0-ready/actions/runs/49877057693",
+  "finished_at": "2026-12-16T19:10:38Z",
+  "checks": {
+    "model": "qwegnai/Nemotron-3.5-Decision-8B-QWP_8",
+    "checked_at": "2026-12-16T18:59:21Z",
+    "steps": {
+      "versions": {
+        "ok": true,
+        "value": {
+          "vllm": "0.35.0rc1.dev724+g910d7541d",
+          "transformers": "5.27.1",
+          "torch": "2.14.0+cu132"
+        },
+        "s": 7.5
+      },
+      "hub_config": {
+        "ok": true,
+        "value": {
+          "architectures": [
+            "NemotronForDecision"
+          ],
+          "model_type": "ministral3",
+          "auto_map": [
+            "AutoModel",
+            "AutoModelForDecision"
+          ]
+        },
+        "s": 0.4
+      },
+      "registry": {
+        "ok": true,
+        "value": {
+          "NemotronForDecision": true
+        },
+        "s": 4.9
+      },
+      "transformers_config": {
+        "ok": true,
+        "value": "Ministral3Config",
+        "s": 0.1
+      },
+      "vllm_model_config": {
+        "ok": true,
+        "value": {
+          "trust_remote_code": false,
+          "architecture": "NemotronForDecision",
+          "architectures": "['NemotronForDecision']",
+          "model_impl": "auto",
+          "runner_type": "generate"
+        },
+        "s": 13.7
+      },
+      "tokenizer": {
+        "ok": true,
+        "value": {
+          "class": "TokenizersBackend",
+          "vocab": 131072
+        },
+        "s": 3.8
+      }
+    },
+    "verdict": "native"
+  }
+}

@@ -4,7 +4,7 @@ Last poll: 2026-12-16T18:51:38Z. Rows: launches vLLM published a model-named ima
 
 | vLLM day-0 image | pushed (UTC) | model | worker build | CPU checks | GPU smoke test | recommended config | tag → worker image |
 |---|---|---|---|---|---|---|---|
-| `nemotron-3.5-decision-8b` | 2026-12-15 00:28 | qwegnai/Nemotron-3.5-Decision-8B-QWP_8 (HF search, 0 likes) | pending |  |  |  |  |
+| `nemotron-3.5-decision-8b` | 2026-12-15 00:28 | qwegnai/Nemotron-3.5-Decision-8B-QWP_8 (HF search, 0 likes) | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/49877057693) → `worker-vllm:day0-nemotron-3.5-decision-8b` | **native**: vLLM resolves the architecture natively |  |  | backfill |
 | `ergo-agentx-x86_64-cu130-7db3c47` | 2026-12-13 16:37 | no match | pending |  |  |  |  |
 | `zaya` | 2026-12-10 17:01 | Zyphra/ZAYA1.5-8B-Diffusion (HF search, 41 likes) | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/48694128724) → `worker-vllm:day0-zaya` | **native**: vLLM resolves the architecture natively |  |  | backfill |
 | `cohere-asr-v2` | 2026-12-05 13:30 | no match | pending |  |  |  |  |

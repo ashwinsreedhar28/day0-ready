@@ -1,0 +1,73 @@
+{
+  "vllm_tag": "muse-glimmer-15",
+  "model": "meta-models/Muse-Glimmer-1.5-30B",
+  "image": "ghcr.io/ashwinsreedhar28/worker-vllm:day0-muse-glimmer-15",
+  "image_pinned": "ghcr.io/ashwinsreedhar28/worker-vllm:day0-muse-glimmer-15-8cf6da4",
+  "digest": "sha256:2cfb733b3bee8557b956891682fd1ad0cc440dd8253971bbefd7902003868913",
+  "worker": "ashwinsreedhar28/worker-vllm@8cf6da4",
+  "worker_ref": "day0-integration",
+  "build": "success",
+  "build_s": 294,
+  "pushed": "success",
+  "verdict": "native",
+  "run_url": "https://github.com/ashwinsreedhar28/day0-ready/actions/runs/50545046328",
+  "finished_at": "2026-12-19T22:13:42Z",
+  "checks": {
+    "model": "meta-models/Muse-Glimmer-1.5-30B",
+    "checked_at": "2026-12-19T22:06:22Z",
+    "steps": {
+      "versions": {
+        "ok": true,
+        "value": {
+          "vllm": "0.36.0rc1.dev265+g07131eeac",
+          "transformers": "5.27.1",
+          "torch": "2.14.0+cu130"
+        },
+        "s": 2.6
+      },
+      "hub_config": {
+        "ok": true,
+        "value": {
+          "architectures": [
+            "MuseGlimmerForConditionalGeneration"
+          ],
+          "model_type": "muse_glimmer",
+          "auto_map": []
+        },
+        "s": 0.2
+      },
+      "registry": {
+        "ok": true,
+        "value": {
+          "MuseGlimmerForConditionalGeneration": true
+        },
+        "s": 2.3
+      },
+      "transformers_config": {
+        "ok": true,
+        "value": "MuseGlimmerConfig",
+        "s": 0.1
+      },
+      "vllm_model_config": {
+        "ok": true,
+        "value": {
+          "trust_remote_code": false,
+          "architecture": "MuseGlimmerForConditionalGeneration",
+          "architectures": "['MuseGlimmerForConditionalGeneration']",
+          "model_impl": "auto",
+          "runner_type": "generate"
+        },
+        "s": 12.7
+      },
+      "tokenizer": {
+        "ok": true,
+        "value": {
+          "class": "TokenizersBackend",
+          "vocab": 202048
+        },
+        "s": 1.5
+      }
+    },
+    "verdict": "native"
+  }
+}

@@ -1,5 +1,5 @@
 {
- "last_poll": "2026-12-19T18:45:10Z",
+ "last_poll": "2026-12-19T21:59:55Z",
  "seen": {
   "amazon-fmr-ergo": {
    "family": "amazon-fmr-ergo",
@@ -232,6 +232,14 @@
    "first_seen": "2026-10-21T19:28:09Z",
    "skipped": "before --since",
    "vllm_tag": "muse-glimmer"
+  },
+  "muse-glimmer-15": {
+   "family": "muse-glimmer-15",
+   "first_seen": "2026-12-19T21:59:55Z",
+   "match": "watchlist",
+   "model": "meta-models/Muse-Glimmer-1.5-30B",
+   "vllm_tag": "muse-glimmer-15",
+   "vllm_tag_pushed": "2026-12-19T21:41:02.600865Z"
   },
   "muse-spark-open": {
    "family": "muse-spark-open",

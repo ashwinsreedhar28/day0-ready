@@ -1,5 +1,5 @@
 {
- "last_poll": "2026-12-23T10:51:03Z",
+ "last_poll": "2026-12-23T17:50:57Z",
  "seen": {
   "amazon-fmr-ergo": {
    "family": "amazon-fmr-ergo",
@@ -98,6 +98,14 @@
    "first_seen": "2026-10-21T19:28:09Z",
    "skipped": "before --since",
    "vllm_tag": "glm53-flash"
+  },
+  "glm54": {
+   "family": "glm54",
+   "first_seen": "2026-12-23T17:50:57Z",
+   "match": "watchlist",
+   "model": "zai-org/GLM-5.4",
+   "vllm_tag": "glm54",
+   "vllm_tag_pushed": "2026-12-23T13:28:36.540662Z"
   },
   "hy3": {
    "first_seen": "2026-10-21T19:28:09Z",

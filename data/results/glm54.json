@@ -1,0 +1,78 @@
+{
+  "vllm_tag": "glm54",
+  "model": "zai-org/GLM-5.4",
+  "image": "ghcr.io/ashwinsreedhar28/worker-vllm:day0-glm54",
+  "image_pinned": "ghcr.io/ashwinsreedhar28/worker-vllm:day0-glm54-8cf6da4",
+  "digest": "sha256:dd37442c4f1cd0d71e9e7b95ee577d2c6b409fddda2451260c8c11a4cfafece9",
+  "worker": "ashwinsreedhar28/worker-vllm@8cf6da4",
+  "worker_ref": "day0-integration",
+  "build": "success",
+  "build_s": 296,
+  "pushed": "success",
+  "verdict": "native",
+  "run_url": "https://github.com/ashwinsreedhar28/day0-ready/actions/runs/51399255664",
+  "finished_at": "2026-12-23T18:08:50Z",
+  "checks": {
+    "model": "zai-org/GLM-5.4",
+    "checked_at": "2026-12-23T17:59:10Z",
+    "steps": {
+      "versions": {
+        "ok": true,
+        "value": {
+          "vllm": "0.1.dev26450+g3f71d086c",
+          "transformers": "5.24.1",
+          "torch": "2.14.0+cu130"
+        },
+        "s": 5.1
+      },
+      "hub_config": {
+        "ok": true,
+        "value": {
+          "architectures": [
+            "GlmLoopForConditionalGeneration"
+          ],
+          "model_type": "glm_loop",
+          "auto_map": []
+        },
+        "s": 0.1
+      },
+      "registry": {
+        "ok": true,
+        "value": {
+          "GlmLoopForConditionalGeneration": true
+        },
+        "s": 4.3
+      },
+      "transformers_config": {
+        "ok": false,
+        "error": "ValueError: The checkpoint you are trying to load has model type `glm_loop` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.\n\nYou can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git`",
+        "s": 0.2,
+        "trace_tail": [
+          "ValueError: The checkpoint you are trying to load has model type `glm_loop` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.",
+          "",
+          "You can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git`"
+        ]
+      },
+      "vllm_model_config": {
+        "ok": true,
+        "value": {
+          "trust_remote_code": false,
+          "architecture": "GlmLoopForConditionalGeneration",
+          "architectures": "['GlmLoopForConditionalGeneration']",
+          "model_impl": "auto",
+          "runner_type": "generate"
+        },
+        "s": 16.2
+      },
+      "tokenizer": {
+        "ok": true,
+        "value": {
+          "class": "TokenizersBackend",
+          "vocab": 154856
+        },
+        "s": 0.9
+      }
+    },
+    "verdict": "native"
+  }
+}

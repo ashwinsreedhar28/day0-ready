@@ -1,9 +1,10 @@
 # Day-0 board
 
-Last poll: 2026-12-24T03:09:05Z. Rows: launches vLLM published a model-named image for.
+Last poll: 2026-12-24T10:51:53Z. Rows: launches vLLM published a model-named image for.
 
 | vLLM day-0 image | pushed (UTC) | model | worker build | CPU checks | GPU smoke test | recommended config | tag → worker image |
 |---|---|---|---|---|---|---|---|
+| `hy41-flash` | 2026-12-24 04:09 | tencent/Hy4.1-flash | pending |  |  |  |  |
 | `glm54` | 2026-12-23 13:28 | zai-org/GLM-5.4 | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/51399255664) → `worker-vllm:day0-glm54` | **native**: vLLM resolves the architecture natively |  |  | backfill |
 | `muse-glimmer-15` | 2026-12-19 21:41 | meta-models/Muse-Glimmer-1.5-30B | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/50545046328) → `worker-vllm:day0-muse-glimmer-15` | **native**: vLLM resolves the architecture natively |  |  | 0.5 h |
 | `nemotron-3.5-decision-8b` | 2026-12-15 00:28 | qwegnai/Nemotron-3.5-Decision-8B-QWP_8 (HF search, 0 likes) | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/49877057693) → `worker-vllm:day0-nemotron-3.5-decision-8b` | **native**: vLLM resolves the architecture natively |  |  | backfill |

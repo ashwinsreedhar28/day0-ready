@@ -1,5 +1,5 @@
 {
- "last_poll": "2026-12-24T03:09:05Z",
+ "last_poll": "2026-12-24T10:51:53Z",
  "seen": {
   "amazon-fmr-ergo": {
    "family": "amazon-fmr-ergo",
@@ -131,6 +131,14 @@
    "first_seen": "2026-10-21T19:28:09Z",
    "skipped": "before --since",
    "vllm_tag": "hy4-preview"
+  },
+  "hy41-flash": {
+   "family": "hy41-flash",
+   "first_seen": "2026-12-24T10:51:53Z",
+   "match": "watchlist",
+   "model": "tencent/Hy4.1-flash",
+   "vllm_tag": "hy41-flash",
+   "vllm_tag_pushed": "2026-12-24T04:09:00.497908Z"
   },
   "inkling": {
    "first_seen": "2026-10-21T19:28:09Z",

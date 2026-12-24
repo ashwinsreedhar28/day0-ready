@@ -1,9 +1,10 @@
 # Day-0 board
 
-Last poll: 2026-12-24T17:38:42Z. Rows: launches vLLM published a model-named image for.
+Last poll: 2026-12-24T22:44:42Z. Rows: launches vLLM published a model-named image for.
 
 | vLLM day-0 image | pushed (UTC) | model | worker build | CPU checks | GPU smoke test | recommended config | tag → worker image |
 |---|---|---|---|---|---|---|---|
+| `kimi-k31-pro-cu132-bb0604870774` | 2026-12-24 21:38 | no match | pending |  |  |  |  |
 | `hy41-flash` | 2026-12-24 04:09 | tencent/Hy4.1-flash | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/51569557055) → `worker-vllm:day0-hy41-flash` | **fallback**: loads via vLLM's Transformers backend |  |  | backfill |
 | `glm54` | 2026-12-23 13:28 | zai-org/GLM-5.4 | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/51399255664) → `worker-vllm:day0-glm54` | **native**: vLLM resolves the architecture natively |  |  | backfill |
 | `muse-glimmer-15` | 2026-12-19 21:41 | meta-models/Muse-Glimmer-1.5-30B | [success](https://github.com/ashwinsreedhar28/day0-ready/actions/runs/50545046328) → `worker-vllm:day0-muse-glimmer-15` | **native**: vLLM resolves the architecture natively |  |  | 0.5 h |

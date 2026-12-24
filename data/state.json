@@ -1,5 +1,5 @@
 {
- "last_poll": "2026-12-24T17:38:42Z",
+ "last_poll": "2026-12-24T22:44:42Z",
  "seen": {
   "amazon-fmr-ergo": {
    "family": "amazon-fmr-ergo",
@@ -180,6 +180,13 @@
    "model": null,
    "vllm_tag": "kimi-k31-mc",
    "vllm_tag_pushed": "2026-11-05T20:50:48.535627Z"
+  },
+  "kimi-k31-pro-cu132-bb0604870774": {
+   "family": "kimi-k31-pro-cu132-bb0604870774",
+   "first_seen": "2026-12-24T22:44:42Z",
+   "model": null,
+   "vllm_tag": "kimi-k31-pro-cu132-bb0604870774",
+   "vllm_tag_pushed": "2026-12-24T21:38:51.432844Z"
   },
   "mimo-v26": {
    "first_seen": "2026-10-21T19:28:09Z",

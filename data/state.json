@@ -1,6 +1,13 @@
 {
- "last_poll": "2027-01-01T12:35:53Z",
+ "last_poll": "2027-01-01T20:27:07Z",
  "seen": {
+  "afmoe2": {
+   "family": "afmoe2",
+   "first_seen": "2027-01-01T20:27:07Z",
+   "model": null,
+   "vllm_tag": "afmoe2",
+   "vllm_tag_pushed": "2027-01-01T16:01:12.226075Z"
+  },
   "amazon-fmr-ergo": {
    "family": "amazon-fmr-ergo",
    "first_seen": "2026-12-01T20:51:23Z",
@@ -19,6 +26,13 @@
    "first_seen": "2026-10-21T19:28:09Z",
    "skipped": "before --since",
    "vllm_tag": "cosmos3"
+  },
+  "cosmos4": {
+   "family": "cosmos4",
+   "first_seen": "2027-01-01T20:27:07Z",
+   "model": null,
+   "vllm_tag": "cosmos4",
+   "vllm_tag_pushed": "2027-01-01T14:28:15.069729Z"
   },
   "credential-check-01a1ab58-157d-4ac4-9aac-dfea541fcae3": {
    "family": "credential-check-01a1ab58-157d-4ac4-9aac-dfea541fcae3",
